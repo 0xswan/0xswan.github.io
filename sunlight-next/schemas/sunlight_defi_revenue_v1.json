@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sunlight-next.org/schemas/2026/sunlight_defi_revenue_v1.json",
+  "title": "Streaming Protocol Revenue Ingestion (sunlight_defi_revenue_v1)",
+  "description": "Event-level schema for tracking fee sweeps, token sales, and sovereign/institutional liquidity injections into PEP-affiliated DeFi protocols.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "transaction_hash",
+    "block_timestamp",
+    "protocol_entity",
+    "beneficiary_entity",
+    "gross_amount",
+    "asset_symbol",
+    "usd_value_at_time",
+    "counterparty_wallet",
+    "fee_type",
+    "pep_revenue_share",
+    "implied_personal_gain"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the ingested revenue event."
+    },
+    "transaction_hash": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$",
+      "description": "Immutable EVM transaction hash."
+    },
+    "block_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp of block confirmation."
+    },
+    "protocol_entity": {
+      "type": "string",
+      "default": "World Liberty Financial",
+      "description": "Name of the DeFi protocol generating fees."
+    },
+    "beneficiary_entity": {
+      "type": "string",
+      "default": "DT Marks DEFI LLC",
+      "description": "Politically Exposed Person (PEP) holding company receiving revenue rights."
+    },
+    "gross_amount": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Raw token quantity transferred."
+    },
+    "asset_symbol": {
+      "type": "string",
+      "description": "Token ticker (e.g., USDC, USDT, USD1, ETH, WLFI)."
+    },
+    "usd_value_at_time": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Normalized USD valuation at confirmation block height."
+    },
+    "counterparty_wallet": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{40}$",
+      "description": "Originating or counterparty EVM address."
+    },
+    "counterparty_label": {
+      "type": "string",
+      "description": "Attributed entity label from OSINT / Arkham / subpoenaed disclosures."
+    },
+    "regulatory_context_flag": {
+      "type": "boolean",
+      "default": false,
+      "description": "True if counterparty has active SEC, CFTC, DOJ, or BIS export-control matters."
+    },
+    "fee_type": {
+      "type": "string",
+      "enum": [
+        "PROTOCOL_SWEEP",
+        "TOKEN_SALE",
+        "YIELD_DISTRIBUTION",
+        "STABLECOIN_COLLATERAL_INJECTION",
+        "TREASURY_REALLOCATION"
+      ]
+    },
+    "pep_revenue_share": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.75,
+      "description": "Contractual net revenue share (0.75 per WLFI Gold Paper)."
+    },
+    "implied_personal_gain": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Calculated enrichment (usd_value_at_time * pep_revenue_share)."
+    }
+  },
+  "additionalProperties": false
+}

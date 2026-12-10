@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sunlight-next.org/schemas/2026/sunlight_nft_royalty_v1.json",
+  "title": "High-Frequency NFT Royalty & Wash Trade Monitor (sunlight_nft_royalty_v1)",
+  "description": "Secondary-market ERC-721/1155 royalty ingestion schema with algorithmic wash-trade scoring and FEC campaign contribution excess calculation.",
+  "type": "object",
+  "required": [
+    "transaction_hash",
+    "token_id",
+    "marketplace",
+    "seller_address",
+    "buyer_address",
+    "sale_price_eth",
+    "royalty_paid_usd",
+    "holding_period_seconds",
+    "wash_trade_probability",
+    "campaign_limit_excess_usd"
+  ],
+  "properties": {
+    "transaction_hash": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$"
+    },
+    "collection_contract": {
+      "type": "string",
+      "default": "0x24a11e702cd90f034ea44faf1e180c0c654ac5d9"
+    },
+    "royalty_recipient": {
+      "type": "string",
+      "default": "0x94845333028B1204Fbe14E1278Fd4Adde46B22ce"
+    },
+    "token_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "marketplace": {
+      "type": "string",
+      "enum": ["OpenSea", "Blur", "MagicEden", "DirectTransfer", "Other"]
+    },
+    "seller_address": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{40}$"
+    },
+    "buyer_address": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{40}$"
+    },
+    "sale_price_eth": {
+      "type": "number",
+      "minimum": 0
+    },
+    "royalty_rate": {
+      "type": "number",
+      "default": 0.1,
+      "description": "EIP-2981 creator royalty rate (10% for CIC Digital LLC)."
+    },
+    "royalty_paid_eth": {
+      "type": "number",
+      "minimum": 0
+    },
+    "royalty_paid_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "holding_period_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Elapsed seconds between seller acquisition and resale (<3600s indicates elevated wash-trade risk)."
+    },
+    "buyer_funding_source": {
+      "type": "string",
+      "description": "Origin exchange, bridge, or privacy mixer (e.g., Coinbase, Binance, Tornado Cash)."
+    },
+    "wash_trade_probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "campaign_limit_excess_usd": {
+      "type": "number",
+      "description": "Amount by which royalty_paid_usd exceeds the $3,300 individual FEC contribution cap (0 if below cap)."
+    }
+  },
+  "additionalProperties": false
+}

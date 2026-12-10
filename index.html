@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christopher Daniel Swanson — Data Analyst | OSINT &amp; Forensic Data Engineer</title>
+    <meta
+      name="description"
+      content="Professional Resume & Quantified Portfolio of Christopher Daniel Swanson — Data Analyst, Data Operations Analyst, OSINT / Due Diligence Analyst, and Forensic Data Engineer."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #090d16;
+        --surface: #0f172a;
+        --surface-2: #131c31;
+        --border: #1e293b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --emerald: #34d399;
+        --amber: #fbbf24;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: radial-gradient(circle at top, #111c35 0%, var(--bg) 55%);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.75rem;
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.38rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        color: var(--emerald);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.73rem;
+        font-weight: 600;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--emerald);
+        box-shadow: 0 0 10px var(--emerald);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.55rem 0.95rem;
+        border-radius: 0.65rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .btn:hover {
+        text-decoration: none;
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+      .btn-primary {
+        background: #2563eb;
+        border-color: #3b82f6;
+        color: #ffffff;
+      }
+      .btn-emerald {
+        background: rgba(16, 185, 129, 0.16);
+        border-color: rgba(52, 211, 153, 0.45);
+        color: #a7f3d0;
+      }
+      .hero {
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.8));
+        border: 1px solid var(--border);
+        border-radius: 1.1rem;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        margin: 0;
+        font-size: 2.1rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+      }
+      .roles {
+        margin-top: 0.45rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .contact-row {
+        margin-top: 0.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.25rem;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .summary {
+        margin-top: 1.1rem;
+        padding-top: 1.1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.93rem;
+        color: #cbd5e1;
+      }
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.9rem;
+        margin-bottom: 1.5rem;
+      }
+      .metric-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.9rem;
+        padding: 1.1rem 1.2rem;
+      }
+      .metric-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: #ffffff;
+      }
+      .metric-label {
+        font-size: 0.76rem;
+        color: var(--muted);
+        margin-top: 0.2rem;
+      }
+      section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1.05rem;
+        padding: 1.65rem 1.85rem;
+        margin-bottom: 1.25rem;
+      }
+      h2 {
+        margin: 0 0 1rem;
+        font-size: 0.85rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--accent);
+        padding-bottom: 0.6rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .job {
+        margin-bottom: 1.5rem;
+      }
+      .job:last-child {
+        margin-bottom: 0;
+      }
+      .job-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.4rem;
+      }
+      .job-title {
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: #ffffff;
+      }
+      .job-date {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        color: var(--amber);
+      }
+      .job-org {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 0.55rem;
+      }
+      ul {
+        margin: 0.4rem 0 0;
+        padding-left: 1.2rem;
+      }
+      li {
+        margin-bottom: 0.5rem;
+        font-size: 0.89rem;
+        color: #cbd5e1;
+      }
+      li strong {
+        color: #f8fafc;
+      }
+      code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        background: var(--surface-2);
+        padding: 0.12rem 0.38rem;
+        border-radius: 0.32rem;
+        color: #93c5fd;
+      }
+      .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 0.9rem;
+      }
+      .stack-box {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.95rem 1.05rem;
+        font-size: 0.85rem;
+      }
+      .stack-box strong {
+        display: block;
+        color: #ffffff;
+        margin-bottom: 0.3rem;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .ref-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 0.9rem;
+      }
+      footer {
+        text-align: center;
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 2rem;
+      }
+      @media print {
+        body {
+          background: #ffffff;
+          color: #111827;
+        }
+        .topbar,
+        footer {
+          display: none;
+        }
+        .container {
+          padding: 0;
+          max-width: 100%;
+        }
+        .hero,
+        section,
+        .metric-card,
+        .stack-box {
+          background: #ffffff;
+          border-color: #d1d5db;
+          box-shadow: none;
+          color: #111827;
+          break-inside: avoid;
+        }
+        h1,
+        .job-title,
+        .metric-num,
+        li strong,
+        .stack-box strong {
+          color: #0f172a;
+        }
+        h2,
+        .roles,
+        a {
+          color: #1d4ed8;
+        }
+        li,
+        .summary,
+        .job-org,
+        .contact-row {
+          color: #1f2937;
+        }
+        code {
+          background: #f1f5f9;
+          color: #0f172a;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="topbar">
+        <div class="status-pill">
+          <span class="dot"></span>
+          ACTIVELY SEEKING EMPLOYMENT &amp; CIVIC-TECH GRANTS (REMOTE / CHARLOTTE, NC)
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/Resume-Christopher-Daniel-Swanson.pdf" download>
+            ⬇ Download PDF Resume
+          </a>
+          <a class="btn btn-emerald" href="/sunlight-next/">
+            Sunlight Next Project Portal →
+          </a>
+          <a
+            class="btn"
+            href="https://sunlight-next-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Launch Live OSINT App ↗
+          </a>
+          <button class="btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <header class="hero">
+        <h1>Christopher Daniel Swanson</h1>
+        <div class="roles">
+          Data Analyst &nbsp;|&nbsp; Data Operations Analyst &nbsp;|&nbsp; OSINT / Due Diligence
+          Analyst &nbsp;|&nbsp; Forensic Data Engineer
+        </div>
+        <div class="contact-row">
+          <span>📍 Charlotte, NC (Open to Remote)</span>
+          <span>✉️ <a href="mailto:0xswans0n@gmail.com">0xswans0n@gmail.com</a></span>
+          <span>📞 980-312-7387</span>
+          <span>🌐 <a href="https://0xswan.github.io/">0xswan.github.io</a></span>
+          <span
+            >⚡
+            <a
+              href="https://sunlight-next-portfolio.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >sunlight-next-portfolio.vercel.app</a
+            ></span
+          >
+        </div>
+        <p class="summary">
+          Technical data specialist and investigative pipeline engineer with proven experience
+          building structured ground-truth datasets, executing multi-source corporate entity
+          resolution, and performing multi-tier data quality assurance. Track record spanning
+          50-state FOIA and federal grant ingestion workflows, OGE Form 278e ownership-hierarchy
+          mapping cited in peer-reviewed political science literature, municipal housing and court
+          docket modeling, and full-stack non-partisan blockchain/OSINT monitoring systems.
+        </p>
+      </header>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-num">974 / 2,143</div>
+          <div class="metric-label">
+            Sunlight Friendly Names &amp; OGE-278e Line Items Normalized &amp; Cross-Linked
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">50 States</div>
+          <div class="metric-label">
+            SAA &amp; Federal Byrne JAG Grant Allocations &amp; Oversight Boards Standardized
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">~18 Months</div>
+          <div class="metric-label">
+            Statewide Louisiana HUD Section 8 Waitlist Modeled Across All Cities &amp; NOLA ZIPs
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">15 / 15</div>
+          <div class="metric-label">
+            Automated Pytest, Draft 2020-12 Blockchain Schema &amp; Deduplication Checks
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <h2>Technical Stack &amp; Core Competencies</h2>
+        <div class="stack-grid">
+          <div class="stack-box">
+            <strong>AI Training &amp; Entity Resolution</strong>
+            Ground-truth dataset curation, multi-tier corporate ownership mapping (<code>F/K/A</code>
+            &amp; pass-through shells), ontology design, qualitative-to-quantitative structuring, and
+            automated hallucination / anti-vandalism triage.
+          </div>
+          <div class="stack-box">
+            <strong>Data Pipelines &amp; Database Modeling</strong>
+            Multi-source ETL, Draft 2020-12 JSON Schema enforcement, Supabase PostgreSQL Row-Level
+            Security (RLS), SQLite hash deduplication, canonical URL + Jaccard fuzzy record dedupe,
+            and FOIA/open-records ingestion.
+          </div>
+          <div class="stack-box">
+            <strong>Languages, Frameworks &amp; Cloud</strong>
+            Python (<code>Pandas</code>, <code>BeautifulSoup</code>, <code>Selenium</code>,
+            <code>Web3.py</code>, <code>NetworkX</code>, <code>Matplotlib</code>,
+            <code>pytest</code>), TypeScript, React 19, D3.js v7, Vercel Serverless APIs, SQL /
+            PostgreSQL / IndexedDB, Bash, Regex, NixOS, GitHub Actions.
+          </div>
+          <div class="stack-box">
+            <strong>Evidentiary QA &amp; Verification</strong>
+            Pen-and-paper primary-document auditing paired with 3–4+ human editorial review passes
+            and automated ML double/triple-check validation with 100% source attribution.
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Professional Experience</h2>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Freelance Investigative Data Analyst &amp; OSINT Engineer</div>
+            <div class="job-date">May 2019 – Present</div>
+          </div>
+          <div class="job-org">Independent / Solo-Maintained Open-Data Systems • Remote</div>
+          <ul>
+            <li>
+              <strong>Architected Sunlight Next v8.2</strong> (<a
+                href="https://sunlight-next-portfolio.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >sunlight-next-portfolio.vercel.app</a
+              >
+              | <a href="/sunlight-next/">project portal</a>), a solo-engineered, strictly
+              non-partisan 7-module
+              <strong>React 19, TypeScript, D3.js v7, Vercel Serverless, and Supabase PostgreSQL</strong>
+              OSINT command center unifying <strong>974 Sunlight Foundation Friendly Names</strong>
+              (1,415 legal entities, 90 <code>F/K/A</code> aliases, 2,143 OGE-278e line items, 990
+              ownership percentage edges) with live 2024–2026 blockchain &amp; sovereign real-estate
+              dossiers under an atomic <strong>3 queries/hour salted SHA-256 IP rate-limited</strong>
+              Gemini 4 proxy (zero raw visitor IPs stored).
+            </li>
+            <li>
+              <strong>Engineered Automated OSINT Discovery, Deduplication &amp; Quarantined Tip Triage</strong>
+              (<code>/api/auto-intake</code>, <code>/api/submit</code>, <code>/api/admin</code>),
+              combining grounded web sweeps and canonical URL + fuzzy Jaccard headline deduplication
+              (<code>&gt;=0.60</code> threshold) with Cloudflare Turnstile and
+              <strong>Gemini 3.5 Flash-Lite</strong> anti-vandalism scoring—isolating all automated
+              and whistleblower leads in encrypted quarantine until constant-time Bearer editorial
+              approval.
+            </li>
+            <li>
+              <strong>Built Python Forensic Pipelines (<code>sunlight_pipelines</code>) &amp; Draft 2020-12 JSON Schemas</strong>
+              (<code>sunlight_defi_revenue_v1</code>, <code>sunlight_nft_royalty_v1</code>) using
+              Alchemy/JSON-RPC split polling and SQLite deduplication to audit Ethereum Mainnet
+              targets (<code>$WLFI</code> 75% <code>DT Marks DEFI LLC</code> revenue waterfall &amp;
+              10% EIP-2981 NFT wash-trade royalties) and Dar Global / AIDA Oman real-estate listings
+              (<code>1 OMR = 2.60 USD</code> normalization)—verified by <code>15/15</code>
+              <code>pytest</code> checks and automated daily via GitHub Actions.
+            </li>
+            <li>
+              Engineered custom Python web-scraping workflows (BeautifulSoup, Selenium) and
+              reproducible NixOS Linux automation environments (Bash, Regex) for cross-jurisdictional
+              corporate registry and digital-footprint investigations.
+            </li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Data Operations &amp; AI Data Pipeline Engineer</div>
+            <div class="job-date">June 2018 – April 2019</div>
+          </div>
+          <div class="job-org">
+            Investigative Open Data Projects (Project Lead: Samantha Sunne) • New Orleans, LA /
+            Remote
+          </div>
+          <ul>
+            <li>
+              <strong>50-State SAA &amp; Byrne JAG Federal Grant Pipeline:</strong> Extracted,
+              standardized, and normalized multi-format public records and MuckRock FOIA disclosures
+              across all 50 U.S. State Administering Agencies (SAAs) and territories—combining Python
+              scrapers with manual pen-and-paper line-by-line verification to audit millions in
+              federal awards (e.g., <strong>$3.68M across 16 Oklahoma sub-grantees</strong>,
+              <strong>$1.55M across 90+ Utah awards</strong>) and map governing board structures
+              (from 1-person authority in South Dakota to 18–19 member review boards in Colorado and
+              Arkansas).
+            </li>
+            <li>
+              <strong>Louisiana Public Housing &amp; HUD Voucher Modeling:</strong> Cleaned and
+              normalized HUD Section 8 Housing Choice Voucher datasets across all Louisiana cities
+              and New Orleans ZIP codes, identifying an average
+              <strong>~18-month (1.5-year) wait time</strong> and feeding a statewide geospatial map
+              (<em>Waiting for public housing in LA</em>).
+            </li>
+            <li>
+              <strong>Criminal Justice, Pretrial Diversion &amp; Budget Analytics:</strong> Parsed
+              Louisiana Supreme Court district filings, municipal court dockets, and 10- to 11-year
+              parish revenue/expense records (including Jefferson Parish); quantified DA vs. Indigent
+              Defense funding disparities (<strong>$21M vs. $3M</strong>) and exposed non-refundable
+              diversion fee structures.
+            </li>
+            <li>
+              <strong>Multi-Reviewer Editorial &amp; ML QA:</strong> Transcribed and indexed dozens
+              of hours of field interviews (DAs, public defenders, SPLC attorneys) and validated all
+              datasets through <strong>3 to 4+ independent human reviewers</strong> prior to ML
+              double- and triple-check validation passes.
+            </li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">
+              AI Data Engineer (Entity Extraction &amp; Investigative Data Analytics)
+            </div>
+            <div class="job-date">April 2018 – October 2018</div>
+          </div>
+          <div class="job-org">
+            Sunlight Foundation (Project Lead: Hilary Niles, Niles Media LLC) • Washington, DC /
+            Remote
+          </div>
+          <ul>
+            <li>
+              <strong>Entity Resolution &amp; Knowledge Graph Structuring:</strong> Extracted,
+              parsed, and mapped ownership hierarchies from complex Office of Government Ethics (OGE
+              Form 278e/278-T) filings for President Donald Trump, Ivanka Trump, and Jared
+              Kushner—combining custom Python scrapers with pen-and-paper line-by-line audits to
+              catalog <strong>650+ commercial entities and 770+ potential conflicts</strong>
+              (including multi-tier pass-through LLCs and tenancy-in-common structures such as
+              <em>1290 Avenue of the Americas</em> and <em>40 Wall Street Commercial LLC</em>).
+            </li>
+            <li>
+              <strong>Friendly Names Protocol &amp; Ground-Truth QA:</strong> Reconciled thousands of
+              state corporate registry records and ethics disclosures, standardizing
+              <code>F/K/A</code> legal aliases and flagging omitted parent/managing-member entities
+              across 3–4+ independent human review tiers followed by ML validation.
+            </li>
+            <li>
+              <strong>Peer-Reviewed &amp; Policy Impact (CC BY 4.0):</strong> Resulting open-access
+              database was cited by peer-reviewed political science research
+              (<em>Perspectives on Politics</em>), watchdog investigations (<em>Common Cause</em>),
+              and national policy briefs (<em>Third Way</em>).
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Education &amp; Verified References</h2>
+        <div class="ref-grid">
+          <div class="stack-box">
+            <strong>Hilary Niles</strong>
+            Data Journalist &amp; Project Lead, Niles Media LLC; Former Project Director, Sunlight
+            Foundation<br />
+            <code>h@nilesmedia.com</code>
+          </div>
+          <div class="stack-box">
+            <strong>Samantha Sunne</strong>
+            Investigative Journalist &amp; Open Data Project Lead<br />
+            <code>samanthasunne@gmail.com</code> • <code>(202) 909-6859</code>
+          </div>
+          <div class="stack-box">
+            <strong>Independent Applied Research</strong>
+            Data Journalism, Corporate Entity Resolution, Blockchain Forensics &amp; Open Source
+            Intelligence (OSINT).
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © 2026 Christopher Daniel Swanson • Hosted on GitHub Pages (<a href="https://0xswan.github.io/"
+          >0xswan.github.io</a
+        >) • <a href="/Resume-Christopher-Daniel-Swanson.pdf" download>Download PDF</a>
+      </footer>
+    </div>
+  </body>
+</html>
